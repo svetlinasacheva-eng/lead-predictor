@@ -10,6 +10,11 @@ const chart = createChart($('chart'));
 const formatNumber = (value, digits = 0) =>
   value.toLocaleString('en', { maximumFractionDigits: digits });
 
+// Only the symbol changes: amounts are not converted between currencies.
+function renderCurrency() {
+  for (const symbol of document.querySelectorAll('.symbol')) symbol.textContent = $('currency').value;
+}
+
 function renderSliders() {
   for (const id of ['lead-rate', 'prospect-rate']) {
     const { min, max, value } = $(id);
@@ -48,6 +53,7 @@ function update() {
   const errors = validate(input);
   const result = Object.keys(errors).length ? null : calculate(input);
 
+  renderCurrency();
   renderSliders();
   renderErrors(errors);
   renderCards(result);
