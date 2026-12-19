@@ -43,6 +43,54 @@
         </div>
       </form>
     </aside>
+
+    <div class="content">
+      <section class="panel results">
+        <div class="chart"><canvas id="chart" role="img" aria-label="People needed by month"></canvas></div>
+        <div class="cards">
+        <article class="card card-prospects">
+          <header>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 2h9v12H3z"/></svg>
+            <h2>Prospects</h2>
+            <span class="share" id="prospects-share">100%</span>
+          </header>
+          <p class="count" id="prospects-count">125</p>
+          <div class="bar"><span id="prospects-bar" style="width: 100%"></span></div>
+        </article>
+        <article class="card card-leads">
+          <header>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.500-6 8-6s8 2 8 6z"/></svg>
+            <h2>Leads</h2>
+            <span class="share" id="leads-share">20%</span>
+          </header>
+          <p class="count" id="leads-count">25</p>
+          <div class="bar"><span id="leads-bar" style="width: 20%"></span></div>
+        </article>
+        <article class="card card-customers">
+          <header>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h4c0 4-1.500 6-4.500 6.500C15.500 13 14.500 14 13 14.300V18h4v3H7v-3h4v-3.700C9.500 14 8.500 13 7.500 11.500 4.500 11 3 9 3 5h4z"/></svg>
+            <h2>Customers</h2>
+            <span class="share" id="customers-share">8%</span>
+          </header>
+          <p class="count" id="customers-count">10</p>
+          <div class="bar"><span id="customers-bar" style="width: 8%"></span></div>
+        </article>
+        </div>
+      </section>
+
+      <section class="panel rates">
+        <div class="slider">
+          <label for="lead-rate">Lead Response Rate</label>
+          <input type="range" id="lead-rate" min="1" max="100" step="0.5" value="40">
+          <output id="lead-rate-value" for="lead-rate">40.00%</output>
+        </div>
+        <div class="slider">
+          <label for="prospect-rate">Prospect Response Rate</label>
+          <input type="range" id="prospect-rate" min="1" max="100" step="0.5" value="20">
+          <output id="prospect-rate-value" for="prospect-rate">20.00%</output>
+        </div>
+      </section>
+    </div>
   </main>
 </body>
 </html>
