@@ -1,0 +1,55 @@
+import { calculate } from './calculator.js';
+import { validate } from './validation.js';
+
+const $ = (id) => document.getElementById(id);
+const STAGES = ['prospects', 'leads', 'customers'];
+
+const formatNumber = (value, digits = 0) =>
+  value.toLocaleString('en', { maximumFractionDigits: digits });
+
+function renderSliders() {
+  for (const id of ['lead-rate', 'prospect-rate']) {
+    const { min, max, value } = $(id);
+    $(id).style.setProperty('--fill', `${((value - min) / (max - min)) * 100}%`);
+    $(`${id}-value`).textContent = `${Number(value).toFixed(2)}%`;
+  }
+}
+
+// Without a result (invalid input) the cards show a dash instead of stale numbers.
+function renderCards(result) {
+  for (const stage of STAGES) {
+    const share = result?.shares[stage];
+    $(`${stage}-count`).textContent = result ? formatNumber(result[stage]) : '–';
+    $(`${stage}-share`).textContent = result ? `${formatNumber(share, 2)}%` : '';
+    $(`${stage}-bar`).style.width = `${share ?? 0}%`;
+  }
+}
+
+function renderErrors(errors) {
+  for (const id of ['start', 'end', 'revenue', 'order']) {
+    $(id).setAttribute('aria-invalid', String(id in errors));
+    const message = errors[id] ?? '';
+    if ($(`${id}-error`).textContent !== message) $(`${id}-error`).textContent = message;
+  }
+}
+
+function update() {
+  const input = {
+    start: $('start').value,
+    end: $('end').value,
+    revenue: $('revenue').valueAsNumber,
+    orderValue: $('order').valueAsNumber,
+    leadRate: $('lead-rate').valueAsNumber,
+    prospectRate: $('prospect-rate').valueAsNumber,
+  };
+  const errors = validate(input);
+  const result = Object.keys(errors).length ? null : calculate(input);
+
+  renderSliders();
+  renderErrors(errors);
+  renderCards(result);
+}
+
+document.addEventListener('input', update);
+$('settings').addEventListener('submit', (event) => event.preventDefault());
+update();
