@@ -40,7 +40,7 @@ export function createChart(canvas) {
         x: {
           beginAtZero: true,
           grid: { color: GRID },
-          ticks: { color: TEXT, precision: 0, callback: (value) => `${formatPeople(value)} ${text('people')}` },
+          ticks: { color: TEXT, precision: 0, maxRotation: 0, font: { size: 10 }, callback: (value) => `${formatPeople(value)} ${text('people')}` },
         },
         y: {
           title: { display: true, text: '', color: TEXT },
