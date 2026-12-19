@@ -1,8 +1,11 @@
 import { calculate } from './calculator.js';
+import { createChart } from './chart.js';
+import { buildTimeline, countMonths } from './timeline.js';
 import { validate } from './validation.js';
 
 const $ = (id) => document.getElementById(id);
 const STAGES = ['prospects', 'leads', 'customers'];
+const chart = createChart($('chart'));
 
 const formatNumber = (value, digits = 0) =>
   value.toLocaleString('en', { maximumFractionDigits: digits });
@@ -48,6 +51,7 @@ function update() {
   renderSliders();
   renderErrors(errors);
   renderCards(result);
+  chart.update(result ? buildTimeline(result, countMonths(input.start, input.end)) : []);
 }
 
 document.addEventListener('input', update);
