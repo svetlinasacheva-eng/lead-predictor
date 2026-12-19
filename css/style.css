@@ -1,0 +1,74 @@
+:root {
+  --bg: #172031;
+  --panel: #1e2939;
+  --field: #283446;
+  --border: #37445a;
+  --text: #e6eaf1;
+  --muted: #94a0b3;
+  --error: #ffb4a8;
+  --accent: #b7becd;
+  --track: #465264;
+  --prospects: #667080;
+  --leads: #8992a2;
+  --customers: #b7becd;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100vh;
+  padding: 28px 16px;
+  background: linear-gradient(160deg, #141c2b, var(--bg) 40%, #1d2a3a) fixed;
+  color: var(--text);
+  font: 600 14px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 22px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  font: 500 28px/1.2 Montserrat, "Segoe UI", system-ui, sans-serif;
+}
+.logo svg { width: 32px; flex: none; }
+.logo b { color: #7483a0; }
+
+.panel {
+  padding: 22px;
+  border: 1px solid #2b384c;
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .2);
+}
+
+.settings { display: grid; gap: 22px; }
+.field label, .slider label { display: block; margin-bottom: 8px; font-size: 13px; }
+
+.field input, .field select {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+}
+
+.money { position: relative; }
+.money input { padding-left: 30px; }
+.symbol { position: absolute; left: 13px; top: 10px; color: var(--muted); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[aria-invalid="true"] { border-color: var(--error) !important; }
+.error { color: var(--error); font-size: 12px; }
+.error:not(:empty) { margin-top: 6px; }
