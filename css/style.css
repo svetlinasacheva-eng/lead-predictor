@@ -68,6 +68,21 @@ body {
 .money input { padding-left: 30px; }
 .symbol { position: absolute; left: 13px; top: 10px; color: var(--muted); }
 
+/* Drawn in CSS because Windows does not render flag emoji. */
+.language { position: relative; }
+.language select { padding-left: 40px; }
+.flag {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 18px;
+  height: 12px;
+  background:
+    linear-gradient(#3c4b8c, #3c4b8c) 0 0 / 8px 6px no-repeat,
+    repeating-linear-gradient(#c8414b 0 1.5px, #fff 1.5px 3px);
+}
+:lang(bg) .flag { background: linear-gradient(#fff 33%, #00966e 33% 66%, #d62612 66%); }
+
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 [aria-invalid="true"] { border-color: var(--error) !important; }
 .error { color: var(--error); font-size: 12px; }

@@ -19,26 +19,36 @@
 
       <form class="panel settings" id="settings" novalidate>
         <div class="field">
-          <label for="currency">Currency</label>
+          <label for="language" data-i18n="language">Language</label>
+          <div class="language">
+            <span class="flag" aria-hidden="true"></span>
+            <select id="language">
+              <option value="en" lang="en">English</option>
+              <option value="bg" lang="bg">Български</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="currency" data-i18n="currency">Currency</label>
           <select id="currency">
-            <option value="$">$ US Dollar</option>
-            <option value="€">€ Euro</option>
-            <option value="£">£ British Pound</option>
-            <option value="¥">¥ Japanese Yen</option>
+            <option value="$" data-i18n="usd">$ US Dollar</option>
+            <option value="€" data-i18n="eur">€ Euro</option>
+            <option value="£" data-i18n="gbp">£ British Pound</option>
+            <option value="¥" data-i18n="jpy">¥ Japanese Yen</option>
           </select>
         </div>
         <div class="field">
-          <label for="start">Campaign Start</label>
+          <label for="start" data-i18n="start">Campaign Start</label>
           <input type="date" id="start" value="2026-05-08" aria-describedby="start-error">
           <p class="error" id="start-error" role="alert"></p>
         </div>
         <div class="field">
-          <label for="end">Campaign End</label>
+          <label for="end" data-i18n="end">Campaign End</label>
           <input type="date" id="end" value="2026-11-04" aria-describedby="end-error">
           <p class="error" id="end-error" role="alert"></p>
         </div>
         <div class="field">
-          <label for="revenue">Total Revenue</label>
+          <label for="revenue" data-i18n="revenue">Total Revenue</label>
           <div class="money">
             <span class="symbol" aria-hidden="true">$</span>
             <input type="number" id="revenue" value="10000" min="0" step="any" inputmode="decimal" aria-describedby="revenue-error">
@@ -46,7 +56,7 @@
           <p class="error" id="revenue-error" role="alert"></p>
         </div>
         <div class="field">
-          <label for="order">Avg. Order Value</label>
+          <label for="order" data-i18n="order">Avg. Order Value</label>
           <div class="money">
             <span class="symbol" aria-hidden="true">$</span>
             <input type="number" id="order" value="1000" min="0" step="any" inputmode="decimal" aria-describedby="order-error">
@@ -63,7 +73,7 @@
         <article class="card card-prospects">
           <header>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 2h9v12H3z"/></svg>
-            <h2>Prospects</h2>
+            <h2 data-i18n="prospects">Prospects</h2>
             <span class="share" id="prospects-share">100%</span>
           </header>
           <p class="count" id="prospects-count">125</p>
@@ -72,7 +82,7 @@
         <article class="card card-leads">
           <header>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.500-6 8-6s8 2 8 6z"/></svg>
-            <h2>Leads</h2>
+            <h2 data-i18n="leads">Leads</h2>
             <span class="share" id="leads-share">20%</span>
           </header>
           <p class="count" id="leads-count">25</p>
@@ -81,7 +91,7 @@
         <article class="card card-customers">
           <header>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h4c0 4-1.500 6-4.500 6.500C15.500 13 14.500 14 13 14.300V18h4v3H7v-3h4v-3.700C9.500 14 8.500 13 7.500 11.500 4.500 11 3 9 3 5h4z"/></svg>
-            <h2>Customers</h2>
+            <h2 data-i18n="customers">Customers</h2>
             <span class="share" id="customers-share">8%</span>
           </header>
           <p class="count" id="customers-count">10</p>
@@ -92,12 +102,12 @@
 
       <section class="panel rates">
         <div class="slider">
-          <label for="lead-rate">Lead Response Rate</label>
+          <label for="lead-rate" data-i18n="leadRate">Lead Response Rate</label>
           <input type="range" id="lead-rate" min="1" max="100" step="0.5" value="40">
           <output id="lead-rate-value" for="lead-rate">40.00%</output>
         </div>
         <div class="slider">
-          <label for="prospect-rate">Prospect Response Rate</label>
+          <label for="prospect-rate" data-i18n="prospectRate">Prospect Response Rate</label>
           <input type="range" id="prospect-rate" min="1" max="100" step="0.5" value="20">
           <output id="prospect-rate-value" for="prospect-rate">20.00%</output>
         </div>
