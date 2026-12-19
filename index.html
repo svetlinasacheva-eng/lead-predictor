@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Work out how many prospects, leads and customers a campaign needs to reach its revenue goal.">
+  <title>LeadPredictor</title>
+</head>
+<body>
+  <main class="app">
+    <aside class="sidebar">
+      <h1 class="logo">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#cbd2de"/><path d="M6 8h20l-7.5 9v8l-5-3v-5z" fill="#39455a"/></svg>
+        <span><b>Lead</b>Predictor</span>
+      </h1>
+
+      <form class="panel settings" id="settings" novalidate>
+        <div class="field">
+          <label for="start">Campaign Start</label>
+          <input type="date" id="start" value="2026-05-08" aria-describedby="start-error">
+          <p class="error" id="start-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="end">Campaign End</label>
+          <input type="date" id="end" value="2026-11-04" aria-describedby="end-error">
+          <p class="error" id="end-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="revenue">Total Revenue</label>
+          <div class="money">
+            <span class="symbol" aria-hidden="true">$</span>
+            <input type="number" id="revenue" value="10000" min="0" step="any" inputmode="decimal" aria-describedby="revenue-error">
+          </div>
+          <p class="error" id="revenue-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="order">Avg. Order Value</label>
+          <div class="money">
+            <span class="symbol" aria-hidden="true">$</span>
+            <input type="number" id="order" value="1000" min="0" step="any" inputmode="decimal" aria-describedby="order-error">
+          </div>
+          <p class="error" id="order-error" role="alert"></p>
+        </div>
+      </form>
+    </aside>
+  </main>
+</body>
+</html>
