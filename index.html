@@ -19,6 +19,15 @@
 
       <form class="panel settings" id="settings" novalidate>
         <div class="field">
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option value="$">$ US Dollar</option>
+            <option value="€">€ Euro</option>
+            <option value="£">£ British Pound</option>
+            <option value="¥">¥ Japanese Yen</option>
+          </select>
+        </div>
+        <div class="field">
           <label for="start">Campaign Start</label>
           <input type="date" id="start" value="2026-05-08" aria-describedby="start-error">
           <p class="error" id="start-error" role="alert"></p>
