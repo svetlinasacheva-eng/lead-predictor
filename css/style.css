@@ -72,3 +72,49 @@ body {
 [aria-invalid="true"] { border-color: var(--error) !important; }
 .error { color: var(--error); font-size: 12px; }
 .error:not(:empty) { margin-top: 6px; }
+
+.content { display: grid; gap: 22px; align-content: start; }
+.results { display: grid; grid-template-columns: minmax(0, 1fr) 238px; gap: 32px; }
+.chart { position: relative; min-height: 365px; }
+
+.cards { display: grid; gap: 15px; }
+.card { padding: 13px; border-radius: 7px; color: #111827; }
+.card-prospects { background: var(--prospects); color: #fff; }
+.card-leads { background: var(--leads); }
+.card-customers { background: var(--customers); }
+.card header { display: flex; align-items: center; gap: 8px; }
+.card h2 { flex: 1; font-size: 17px; font-weight: 600; }
+.icon { width: 24px; padding: 4px; border-radius: 4px; background: rgb(17 24 39 / .25); fill: #fff; }
+.share { font-size: 15px; }
+.count { font-size: 28px; font-weight: 700; overflow-wrap: anywhere; }
+.bar { height: 10px; border-radius: 5px; background: #4b5667; overflow: hidden; }
+.bar span { display: block; height: 100%; border-radius: 5px; background: #fff; transition: width .2s; }
+
+.rates { display: grid; gap: 18px; }
+.slider output { display: block; text-align: right; font-size: 13px; }
+.slider input {
+  --fill: 40%;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  margin: 8px 0;
+  border-radius: 6px;
+  background: linear-gradient(to right, var(--accent) var(--fill), var(--track) var(--fill));
+  cursor: pointer;
+}
+#prospect-rate { --fill: 20%; }
+.slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+  background: #fff;
+}
+.slider input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+  background: #fff;
+}
